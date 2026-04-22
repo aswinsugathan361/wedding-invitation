@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>അജിൻ & അനുശ്രീ — വിവാഹ ക്ഷണം</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --maroon: #6B0F1A;
+    --deep-maroon: #4A0810;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E6B8;
+    --cream: #FDF6E3;
+    --warm-white: #FEFAF0;
+    --text-dark: #2C1010;
+    --text-mid: #5A2828;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep-maroon);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── OUTER FRAME ── */
+  .page-wrapper {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(201,168,76,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 100%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      linear-gradient(160deg, #3B0610 0%, #6B0F1A 40%, #4A0810 100%);
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: var(--cream);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px var(--gold),
+      0 0 0 8px rgba(201,168,76,0.2),
+      0 40px 120px rgba(0,0,0,0.6);
+    animation: cardReveal 1.2s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(40px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ── DECORATIVE BORDER SYSTEM ── */
+  .border-frame {
+    position: relative;
+    margin: 18px;
+    border: 1.5px solid var(--gold);
+  }
+  .border-frame::before, .border-frame::after {
+    content: '';
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .border-frame::before { top: -5px; left: -5px; border-width: 2px 0 0 2px; }
+  .border-frame::after  { bottom: -5px; right: -5px; border-width: 0 2px 2px 0; }
+
+  .corner-tr, .corner-bl {
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .corner-tr { top: -5px; right: -5px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: -5px; left: -5px; border-width: 0 0 2px 2px; }
+
+  /* ── HEADER BAND ── */
+  .header-band {
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--deep-maroon) 60%, #8B1525 100%);
+    padding: 44px 36px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10 C40 10, 10 40, 10 60 C10 80, 40 110, 60 110 C80 110, 110 80, 110 60 C110 40, 80 10, 60 10Z' fill='none' stroke='rgba(201,168,76,0.06)' stroke-width='1'/%3E%3Cpath d='M60 25 L75 55 L108 60 L82 83 L88 116 L60 100 L32 116 L38 83 L12 60 L45 55Z' fill='none' stroke='rgba(201,168,76,0.04)' stroke-width='1'/%3E%3C/svg%3E")
+      repeat;
+    opacity: 1;
+  }
+
+  .om-symbol {
+    font-size: 52px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 8px rgba(201,168,76,0.5));
+    animation: floatGently 4s ease-in-out infinite;
+  }
+
+  @keyframes floatGently {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-5px); }
+  }
+
+  .malayalam-blessing {
+    font-family: 'Noto Serif Malayalam', serif;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .invite-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 14px;
+  }
+
+  .divider-gold {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .divider-gold .line { flex: 1; max-width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .divider-gold .diamond {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .couple-names-header {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 72px);
+    color: var(--gold-light);
+    font-weight: 400;
+    line-height: 1.1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    letter-spacing: -0.5px;
+  }
+
+  .couple-names-header .amp {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.75em;
+    opacity: 0.9;
+    padding: 0 8px;
+  }
+
+  .name-tamil {
+    font-family: 'Noto Serif Malayalam', serif;
+    font-size: 14px;
+    color: var(--gold-pale);
+    opacity: 0.7;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── KOLAM DIVIDER ── */
+  .kolam-divider {
+    height: 60px;
+    background: var(--maroon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .kolam-svg { width: 100%; max-width: 500px; }
+
+  /* ── BODY ── */
+  .card-body {
+    padding: 36px 44px;
+    background: var(--warm-white);
+  }
+
+  @media (max-width: 500px) {
+    .card-body { padding: 28px 22px; }
+  }
+
+  .family-line {
+    text-align: center;
+    color: var(--text-mid);
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+    opacity: 0.75;
+  }
+
+  .invite-prose {
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text-dark);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  /* ── EVENT CARDS ── */
+  .events-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  @media (max-width: 500px) {
+    .events-grid { grid-template-columns: 1fr; }
+  }
+
+  .event-card {
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, #FFFDF4, #FDF6E3);
+    padding: 22px 18px;
+    text-align: center;
+    position: relative;
+    border-radius: 2px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .event-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(107,15,26,0.12);
+  }
+
+  .event-card .event-icon {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .event-card .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--maroon);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .event-card .event-tamil {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 11px;
+    color: var(--text-mid);
+    opacity: 0.65;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .event-card .event-detail {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .event-card .event-date-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+    margin: 6px 0 2px;
+  }
+
+  /* ── MAIN EVENT HIGHLIGHT ── */
+  .main-event-box {
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--deep-maroon) 100%);
+    border-radius: 2px;
+    padding: 32px 28px;
+    text-align: center;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .main-event-box::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+
+  .main-event-box .label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.7;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .main-event-box .big-date {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 58px);
+    color: var(--gold-light);
+    font-weight: 400;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .main-event-box .month-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .main-event-box .time-line {
+    font-size: 14px;
+    color: var(--gold-pale);
+    opacity: 0.8;
+    letter-spacing: 1px;
+  }
+  .main-event-box .venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+    margin-top: 14px;
+    display: block;
+    font-style: italic;
+  }
+  .main-event-box .venue-address {
+    font-size: 13px;
+    color: var(--gold-pale);
+    opacity: 0.65;
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    text-align: center;
+    margin: 28px 0 16px;
+  }
+  .section-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--maroon);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* ── FAMILIES BLOCK ── */
+  .families-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 24px 0;
+  }
+  .family-block {
+    text-align: center;
+  }
+  .family-block .family-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--maroon);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .family-block .family-detail {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+  .families-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--gold);
+  }
+  .families-center .and-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--gold);
+  }
+  .families-center .families-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ── FOOTER BAND ── */
+  .footer-band {
+    background: linear-gradient(135deg, var(--maroon), var(--deep-maroon));
+    padding: 28px 36px;
+    text-align: center;
+  }
+
+  .footer-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold-pale);
+    opacity: 0.8;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .rsvp-section {
+    margin-top: 16px;
+  }
+  .rsvp-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.6;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .rsvp-btn {
+    display: inline-block;
+    padding: 12px 36px;
+    border: 1.5px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all .25s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .rsvp-btn:hover {
+    background: var(--gold);
+    color: var(--deep-maroon);
+  }
+
+  /* ── LOTUS ── */
+  .lotus-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 18px 0 8px;
+  }
+  .lotus { font-size: 24px; opacity: 0.6; animation: floatGently 4s ease-in-out infinite; }
+  .lotus:nth-child(2) { animation-delay: 0.5s; }
+  .lotus:nth-child(3) { animation-delay: 1s; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .families-row { grid-template-columns: 1fr; }
+    .families-center { display: none; }
+    .header-band { padding: 32px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <div class="card">
+
+    <!-- INNER BORDER -->
+    <div style="position:relative;">
+    <div class="corner-tr" style="position:absolute;top:13px;right:13px;width:24px;height:24px;border-color:#C9A84C;border-style:solid;border-width:2px 2px 0 0;z-index:2;"></div>
+    <div class="corner-bl" style="position:absolute;bottom:13px;left:13px;width:24px;height:24px;border-color:#C9A84C;border-style:solid;border-width:0 0 2px 2px;z-index:2;"></div>
+
+    <!-- HEADER -->
+    <div class="header-band">
+      <span class="om-symbol">ॐ</span>
+      <span class="malayalam-blessing">ശ്രീ വിഷ്ണുവിന്റെ അനുഗ്രഹത്താൽ</span>
+
+      <p class="invite-tag">ദൈവാനുഗ്രഹത്തോടെ</p>
+
+      <div class="divider-gold">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="diamond" style="margin:0 4px;opacity:.5;width:5px;height:5px;"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+
+      <div class="couple-names-header">
+        Ajin<span class="amp">&amp;</span>Anusree
+      </div>
+      <span class="name-tamil">അജിൻ &amp; അനുശ്രീ</span>
+
+      <div class="divider-gold" style="margin-top:18px;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <!-- KOLAM STRIP -->
+    <div class="kolam-divider">
+      <svg class="kolam-svg" viewBox="0 0 600 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="kp" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+            <circle cx="30" cy="30" r="3" fill="#C9A84C" opacity=".7"/>
+            <circle cx="30" cy="30" r="10" stroke="#C9A84C" stroke-width=".8" opacity=".35"/>
+            <circle cx="30" cy="30" r="18" stroke="#C9A84C" stroke-width=".5" opacity=".2"/>
+            <line x1="12" y1="30" x2="48" y2="30" stroke="#C9A84C" stroke-width=".5" opacity=".25"/>
+            <line x1="30" y1="12" x2="30" y2="48" stroke="#C9A84C" stroke-width=".5" opacity=".25"/>
+            <line x1="17" y1="17" x2="43" y2="43" stroke="#C9A84C" stroke-width=".4" opacity=".18"/>
+            <line x1="43" y1="17" x2="17" y2="43" stroke="#C9A84C" stroke-width=".4" opacity=".18"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="60" fill="url(#kp)"/>
+        <text x="300" y="38" text-anchor="middle" font-family="serif" font-size="20" fill="#C9A84C" opacity=".8">❧ വിവാഹ ക്ഷണക്കത്ത് ❧</text>
+      </svg>
+    </div>
+
+    <!-- CARD BODY -->
+    <div class="card-body">
+
+      <!-- INVITE PROSE -->
+      <div class="reveal">
+        <p class="family-line">കുടുംബങ്ങളോടൊപ്പം</p>
+        <p class="invite-prose">
+          സന്തോഷവും നന്ദിയും നിറഞ്ഞ ഹൃദയത്തോടെ,<br>
+          ഈ പുണ്യ വിവാഹ ചടങ്ങിലേക്ക് നിങ്ങളെ സ്നേഹത്തോടെ ക്ഷണിക്കുന്നു
+        </p>
+      </div>
+
+      <!-- FAMILIES -->
+      <div class="families-row reveal">
+        <div class="family-block">
+          <span class="family-name">കൃഷ്ണൻ കുടുംബം</span>
+          <p class="family-detail">
+            ശ്രീ കെ. കൃഷ്ണൻ നായർ<br>
+            &amp; ശ്രീമതി സരോജ കൃഷ്ണൻ<br>
+            <em style="font-size:11px;opacity:.65;">തൃശ്ശൂർ, കേരളം</em>
+          </p>
+        </div>
+        <div class="families-center">
+          <div class="families-dot"></div>
+          <span class="and-text">&amp;</span>
+          <div class="families-dot"></div>
+        </div>
+        <div class="family-block">
+          <span class="family-name">മേനോൻ കുടുംബം</span>
+          <p class="family-detail">
+            ശ്രീ എസ്. ഗോവിന്ദൻ മേനോൻ<br>
+            &amp; ശ്രീമതി ലക്ഷ്മി മേനോൻ<br>
+            <em style="font-size:11px;opacity:.65;">കോഴിക്കോട്, കേരളം</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="divider-gold reveal">
+        <div class="line"></div>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2 L12 8 L18 8 L13 12 L15 18 L10 14 L5 18 L7 12 L2 8 L8 8Z" fill="#C9A84C" opacity=".7"/></svg>
+        <div class="line"></div>
+      </div>
+
+      <!-- MAIN WEDDING BOX -->
+      <div class="main-event-box reveal">
+        <span class="label">✦ വിവാഹം ✦ കല്യാണം ✦</span>
+        <span class="big-date">05</span>
+        <span class="month-year">ജൂലൈ · 2026</span>
+        <p class="time-line">മുഹൂർത്തം: രാവിലെ 8:15 · ശുഭ സമയം: 8:15 – 10:30</p>
+        <div class="divider-gold" style="margin:16px 0 14px;"><div class="line" style="max-width:60px;"></div><div class="diamond"></div><div class="line" style="max-width:60px;"></div></div>
+        <span class="venue-name">ശ്രീ കൃഷ്ണ കല്യാണ മണ്ഡപം</span>
+        <p class="venue-address">എം.ജി. റോഡ്, റ്റൗൺ ഹാൾ, തൃശ്ശൂർ<br>Kerala – 680 001</p>
+      </div>
+
+      <!-- EVENTS GRID -->
+      <div class="section-heading reveal">
+        <h3>ചടങ്ങുകളും ആഘോഷങ്ങളും</h3>
+        <div class="divider-gold" style="margin:8px 0 0;"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+      </div>
+
+      <div class="events-grid reveal">
+
+        <div class="event-card">
+          <span class="event-icon">🪔</span>
+          <span class="event-name">നിശ്ചയതാംബൂലം</span>
+          <span class="event-tamil" style="font-family:'Noto Serif Malayalam',serif;">Engagement Ceremony</span>
+          <p class="event-detail">
+            <span class="event-date-big">03</span>
+            ജൂലൈ, 2026<br>
+            വൈകിട്ട് 6:00 മുതൽ<br>
+            <em>കൃഷ്ണൻ നിവാസ്, തൃശ്ശൂർ</em>
+          </p>
+        </div>
+
+        <div class="event-card">
+          <span class="event-icon">🌸</span>
+          <span class="event-name">മഞ്ഞൾ ചടങ്ങ്</span>
+          <span class="event-tamil" style="font-family:'Noto Serif Malayalam',serif;">Mehendi & Music</span>
+          <p class="event-detail">
+            <span class="event-date-big">03</span>
+            ജൂലൈ, 2026<br>
+            വൈകിട്ട് 7:30 മുതൽ<br>
+            <em>കൃഷ്ണൻ നിവാസ്, തൃശ്ശൂർ</em>
+          </p>
+        </div>
+
+        <div class="event-card">
+          <span class="event-icon">🔥</span>
+          <span class="event-name">വിവാഹ മുഹൂർത്തം</span>
+          <span class="event-tamil" style="font-family:'Noto Serif Malayalam',serif;">Wedding Muhurtham</span>
+          <p class="event-detail">
+            <span class="event-date-big">05</span>
+            ജൂലൈ, 2026<br>
+            8:15 AM – 10:30 AM<br>
+            <em>കല്യാണ മണ്ഡപം</em>
+          </p>
+        </div>
+
+        <div class="event-card">
+          <span class="event-icon">🍽️</span>
+          <span class="event-name">സദ്യ & സ്വീകരണം</span>
+          <span class="event-tamil" style="font-family:'Noto Serif Malayalam',serif;">Wedding Reception</span>
+          <p class="event-detail">
+            <span class="event-date-big">05</span>
+            ജൂലൈ, 2026<br>
+            വൈകിട്ട് 7:00 മുതൽ<br>
+            <em>ലീല പാലസ്, തൃശ്ശൂർ</em>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ADDITIONAL NOTE -->
+      <div class="reveal" style="text-align:center;margin:20px 0;padding:18px 24px;border-top:1px solid rgba(201,168,76,.3);border-bottom:1px solid rgba(201,168,76,.3);">
+        <p style="font-size:15px;color:var(--text-mid);font-style:italic;line-height:1.8;">
+          ഡ്രസ്സ് കോഡ്: പരമ്പരാഗത കേരള വേഷം അഭ്യർത്ഥിക്കുന്നു.<br>
+          <span style="font-size:13px;opacity:.7;">നിങ്ങളുടെ സാന്നിധ്യവും അനുഗ്രഹവും ഞങ്ങൾക്ക് ഏറ്റവും വലിയ സന്തോഷം.</span>
+        </p>
+      </div>
+
+      <!-- LOTUS -->
+      <div class="lotus-row reveal">
+        <span class="lotus">🪷</span>
+        <span class="lotus">🌺</span>
+        <span class="lotus">🪷</span>
+      </div>
+
+    </div><!-- /card-body -->
+
+    <!-- FOOTER BAND -->
+    <div class="footer-band">
+      <div class="divider-gold" style="margin-bottom:18px;">
+        <div class="line" style="opacity:.4;"></div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1 L10 6 L15 6 L11 9 L13 14 L8 11 L3 14 L5 9 L1 6 L6 6Z" fill="#C9A84C" opacity=".8"/></svg>
+        <div class="line" style="opacity:.4;"></div>
+      </div>
+
+      <p class="footer-verse">
+        "പവിത്രാഗ്നി സാക്ഷിയായി,<br>
+        രണ്ട് ആത്മാക്കൾ എന്നേക്കുമായി ഒന്നാകുന്നു."<br>
+        <span style="font-family:'Noto Serif Malayalam',serif;font-size:12px;opacity:.6;">രണ്ട് ഹൃദയങ്ങൾ ഒന്നിക്കുന്നു</span>
+      </p>
+
+      <div class="rsvp-section">
+        <span class="rsvp-label">സന്നിധാനം സ്ഥിരീകരിക്കുക</span>
+        <div>
+          <a class="rsvp-btn" href="tel:+919876543210">📞 +91 98765 43210</a>
+        </div>
+        <p style="margin-top:12px;font-size:12px;color:var(--gold-pale);opacity:.5;letter-spacing:1px;">ajin.anusree.wedding@gmail.com</p>
+      </div>
+
+      <div class="divider-gold" style="margin-top:20px;">
+        <div class="line" style="opacity:.3;"></div>
+        <div class="diamond" style="opacity:.5;"></div>
+        <div class="line" style="opacity:.3;"></div>
+      </div>
+
+      <p style="font-size:11px;color:var(--gold-pale);opacity:.35;margin-top:12px;letter-spacing:2px;text-transform:uppercase;">
+        അർജുൻ &amp; പ്രിയ · ജൂലൈ 2026
+      </p>
+    </div>
+
+    </div><!-- /position:relative -->
+  </div><!-- /card -->
+</div><!-- /page-wrapper -->
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Trigger visible for above-fold elements
+  setTimeout(() => {
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  }, 200);
+</script>
+
+</body>
+</html>
